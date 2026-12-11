@@ -10,7 +10,7 @@
 
 ## 🧑‍💻 About Me
 
-I'm a Cross-Functional Solution Provider in Data, AI & Platform. I learn music with code, create books with AI, and build education apps for my kids.
+I'm a Hands-on Architecting, Designing and Developing professional in Data, AI & Platform. I learn music with code, create books with AI, and build education apps for my kids.
 
 I'm passionate about solving complex problems and building scalable solutions, and about making open source and learning more accessible. When I'm not coding, I'm learning music with TidalCycles, writing books, or building something new with my kids.
 
