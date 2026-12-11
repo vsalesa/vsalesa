@@ -1,8 +1,18 @@
 ![Victor Salesa Sanz — Music, Code & Books](banner.png)
 
-## 👋 Hi there
+## 👋 Hi, I'm Victor!
 
-I'm Victor, a Cross-Functional Solution Provider in Data, AI & Platform. I learn music with code, create books with AI, and build education apps for my kids.
+*Music, Code & Books*
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Victor%20Salesa%20Sanz-0A66C2?style=social&logo=linkedin)](https://www.linkedin.com/in/victor-salesa-sanz/)
+[![GitHub followers](https://img.shields.io/github/followers/vsalesa?label=GitHub&style=social)](https://github.com/vsalesa)
+![Visitor badge](https://visitor-badge.laobi.icu/badge?page_id=vsalesa.vsalesa)
+
+## 🧑‍💻 About Me
+
+I'm a Cross-Functional Solution Provider in Data, AI & Platform. I learn music with code, create books with AI, and build education apps for my kids.
+
+I'm passionate about solving complex problems and building scalable solutions, and about making open source and learning more accessible. When I'm not coding, I'm learning music with TidalCycles, writing books, or building something new with my kids.
 
 ## 🎵 Featured
 
@@ -16,6 +26,25 @@ I'm Victor, a Cross-Functional Solution Provider in Data, AI & Platform. I learn
 - [atlas-del-cuerpo-6-primaria](https://github.com/vsalesa/atlas-del-cuerpo-6-primaria)
 - [mcm_and_mcd_exercises](https://github.com/vsalesa/mcm_and_mcd_exercises)
 
-## 📫 Connect with me
+## 🛠️ Languages and Tools
 
-- [LinkedIn — Victor Salesa Sanz](https://www.linkedin.com/in/victor-salesa-sanz/)
+![Skills and tools](https://skillicons.dev/icons?i=python,html,kotlin,git,github,azure,aws,docker,linux,vscode)
+
+## 📊 GitHub Stats
+
+![Victor's GitHub stats](https://github-readme-stats.vercel.app/api?username=vsalesa&show_icons=true&theme=transparent)
+![Top languages](https://github-readme-stats.vercel.app/api/top-langs/?username=vsalesa&layout=compact&theme=transparent)
+
+![GitHub Snake](https://raw.githubusercontent.com/vsalesa/vsalesa/refs/heads/output/github-snake-dark.svg)
+
+## ✨ Fun Facts
+
+- I'm learning music with code — TidalCycles and SuperCollider.
+- I create books in various genres with AI.
+- I build education apps for my kids — Maths, Social Sciences, and the Human Body.
+- Code. Learn. Repeat.
+
+## 🌐 Find me around the web / Let's Connect and Grow Together!
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Victor%20Salesa%20Sanz-0A66C2?style=flat&logo=linkedin)](https://www.linkedin.com/in/victor-salesa-sanz/)
+[![GitHub](https://img.shields.io/badge/GitHub-vsalesa-181717?style=flat&logo=github)](https://github.com/vsalesa)
