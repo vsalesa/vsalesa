@@ -32,8 +32,9 @@ I'm passionate about solving complex problems and building scalable solutions, a
 
 ## 📊 GitHub Stats
 
-![Victor's GitHub stats](https://github-readme-stats.vercel.app/api?username=vsalesa&show_icons=true&theme=transparent)
-![Top languages](https://github-readme-stats.vercel.app/api/top-langs/?username=vsalesa&layout=compact&theme=transparent)
+![Victor's GitHub stats](https://github-profile-summary-cards.vercel.app/api/cards/stats?username=vsalesa&theme=github_dark)
+![Top languages](https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=vsalesa&theme=github_dark)
+![Most commit language](https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=vsalesa&theme=github_dark)
 
 ![GitHub Snake](https://raw.githubusercontent.com/vsalesa/vsalesa/refs/heads/output/github-snake-dark.svg)
 
