@@ -1,0 +1,38 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plantilla diagrama/chart — composición con tokens OpenAI Apps SDK UI</title>
+<!-- Composición propia con tokens de @openai/apps-sdk-ui v0.2.2 (MIT © OpenAI):
+     el paquete NO trae componente de diagrama ni de chart. -->
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:ui-sans-serif,-apple-system,system-ui,"Segoe UI",Helvetica,Arial,sans-serif;background:#e8e8e8;display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:20px;padding:20px}
+.panel{border-radius:20px;padding:20px}.light{background:#fff;color:#0d0d0d}.dark{background:#212121;color:#fff}
+.card{max-width:384px;border-radius:16px;padding:16px;margin-bottom:16px}
+.light .card{background:#fff;border:1px solid rgba(13,13,13,.10);box-shadow:0 10px 15px -3px rgba(0,0,0,.10)}
+.dark .card{background:#303030;border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 15px -3px rgba(0,0,0,.20)}
+.eyebrow{font-size:14px;opacity:.62}.title{font-size:18px;line-height:26px;font-weight:600;margin:2px 0 10px}
+.node{border:1px solid rgba(128,128,128,.4);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:500;text-align:center;background:rgba(128,128,128,.06)}
+.node small{display:block;font-weight:400;opacity:.62;font-size:12px}
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.arrow{opacity:.55}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin-top:8px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.foot{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid rgba(128,128,128,.15)}
+button{height:36px;border:none;border-radius:10px;font:500 14px inherit;cursor:pointer}
+.soft{background:rgba(128,128,128,.14);color:inherit}.primary{background:#181818;color:#fff}.dark .primary{background:#f3f3f3;color:#0d0d0d}
+</style></head><body>
+<script>
+const S=['#0285ff','#04b84c','#fb6a22','#924ff7','#ff66ad','#ffc300','#fa423e'];
+function chart(){const p=[[0,70],[1,52],[2,60],[3,34],[4,42],[5,22]],q=[[0,80],[1,74],[2,66],[3,62],[4,50],[5,44]];
+const X=i=>36+i*52,Y=v=>110-v,L=a=>a.map((r,i)=>(i?'L':'M')+X(r[0])+' '+Y(r[1])).join(' ');
+let g='';[0,25,50,75,100].forEach(v=>g+=`<line x1="36" x2="316" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity="${v?.08:.25}"/><text x="30" y="${Y(v)+4}" font-size="10" text-anchor="end" fill="currentColor" opacity=".55">${v}</text>`);
+return `<svg viewBox="0 0 330 160" width="100%" role="img" aria-label="Chart de ejemplo">${g}
+<path d="${L(p)}" fill="none" stroke="${S[0]}" stroke-width="2" stroke-linecap="round"/>
+<path d="${L(q)}" fill="none" stroke="${S[1]}" stroke-width="2" stroke-linecap="round"/>
+${p.map(r=>`<circle cx="${X(r[0])}" cy="${Y(r[1])}" r="3.5" fill="${S[0]}"/>`).join('')}
+${[42,68,55,84].map((v,i)=>`<rect x="${52+i*64}" y="${150-v*.7}" width="28" height="${v*.7}" rx="4" fill="${S[i]}"/>`).join('')}</svg>
+<div class="legend"><span><i style="background:${S[0]}"></i>Serie A</span><span><i style="background:${S[1]}"></i>Serie B</span><span><i style="background:${S[2]}"></i>Barras</span></div>`}
+function panel(c,n){return `<section class="panel ${c}"><div class="card"><div class="eyebrow">Diagrama de flujo</div><div class="title">Importar una canción</div>
+<div class="flow"><div class="node">Audio<small>mp3 / wav</small></div><span class="arrow">→</span><div class="node">Separar<small>MSST · Demucs</small></div><span class="arrow">→</span><div class="node">Transcribir<small>MuScriptor</small></div><span class="arrow">→</span><div class="node">Escuchar<small>comparar</small></div></div>
+<div class="foot"><button class="soft">Ver detalle</button><button class="primary">Ampliar</button></div></div>
+<div class="card"><div class="eyebrow">Chart</div><div class="title">Escuchas por mes</div>${chart()}
+<div class="foot"><button class="soft">Datos</button><button class="primary">Ampliar</button></div></div>
+<p style="font-size:12px;opacity:.62">${n} · tarjeta 384px máx · radio 16 · padding 16 · nodos radio 12 · series acento-400 · rejilla alfa 8% · ejes 10px · máx 2 acciones · diagrama interactivo → fullscreen (guidelines)</p></section>`}
+document.body.innerHTML=panel('light','Claro')+panel('dark','Oscuro');
+</script></body></html>

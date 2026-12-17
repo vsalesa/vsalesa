@@ -1,0 +1,50 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenAI Apps SDK UI — preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:ui-sans-serif,-apple-system,system-ui,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;background:#f3f3f3}
+.wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px;padding:20px;max-width:1100px;margin:auto}
+.panel{border-radius:20px;padding:20px}
+.light{background:#fff;color:#0d0d0d;color-scheme:light}
+.dark{background:#212121;color:#fff;color-scheme:dark}
+h1{font-size:24px;line-height:28px;font-weight:600;margin:0 0 4px}.sub{font-size:14px;line-height:20px;opacity:.62;margin:0 0 16px}
+.card{max-width:384px;border-radius:16px;padding:16px;margin-bottom:16px}
+.light .card{background:#fff;border:1px solid rgba(13,13,13,.10);box-shadow:0 10px 15px -3px rgba(0,0,0,.10),0 4px 6px -4px rgba(0,0,0,.10)}
+.dark .card{background:#303030;border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 15px -3px rgba(0,0,0,.20),0 4px 6px -4px rgba(0,0,0,.20)}
+.eyebrow{font-size:14px;opacity:.62}.title{font-size:24px;line-height:28px;font-weight:600;margin:4px 0 0}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.badge{font-size:14px;font-weight:600;border-radius:4px;padding:2px 6px;background:rgba(4,184,76,.15);color:#00692a}
+.dark .badge{color:#8cdfad}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;font-size:14px;line-height:20px;margin:16px 0 0}
+dt{font-weight:500;opacity:.62;display:flex;gap:6px;align-items:center}dd{margin:0;text-align:right}
+.ico{width:16px;height:16px;border:1.5px solid currentColor;border-radius:4px;display:inline-block;flex:none}
+.foot{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;padding-top:16px}
+.light .foot{border-top:1px solid rgba(13,13,13,.05)}.dark .foot{border-top:1px solid rgba(255,255,255,.06)}
+button{height:36px;border:none;border-radius:10px;font:500 14px ui-sans-serif,system-ui;cursor:pointer;width:100%}
+.soft{background:rgba(13,13,13,.08);color:#0d0d0d}.dark .soft{background:rgba(255,255,255,.12);color:#fff}
+.primary{background:#181818;color:#fff}.dark .primary{background:#f3f3f3;color:#0d0d0d}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.chip{font-size:12px;font-weight:600;border-radius:4px;padding:2px 6px;background:rgba(13,13,13,.08)}
+.dark .chip{background:rgba(255,255,255,.12)}
+input{height:36px;border-radius:10px;padding:0 12px;font-size:14px;width:100%}
+.light input{border:1px solid rgba(13,13,13,.15);background:#fff;color:#0d0d0d}
+.dark input{border:1px solid rgba(255,255,255,.20);background:#212121;color:#fff}
+.seg{display:flex;gap:2px;padding:2px;border-radius:10px;background:#ededed}.dark .seg{background:#0d0d0d}
+.seg span{padding:5px 12px;font-size:14px;font-weight:600;border-radius:8px}
+.seg .on{background:#fff;box-shadow:0 1px 4px -1px rgba(0,0,0,.2)}.dark .seg .on{background:#303030}
+.sw{width:32px;height:19px;border-radius:9999px;background:#181818;position:relative;flex:none}.dark .sw{background:#0285ff}
+.sw:after{content:"";position:absolute;top:3px;right:3px;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+small{font-size:12px;opacity:.62}
+</style></head><body><div class="wrap">
+<section class="panel light"><h1>Claro</h1><p class="sub">Tokens medidos de @openai/apps-sdk-ui v0.2.2 (MIT)</p>
+<div class="card"><div class="head"><div><div class="eyebrow">Reservation</div><div class="title">La Luna Bistro</div></div><span class="badge">Confirmed</span></div>
+<dl><dt><span class="ico"></span>Date</dt><dd>Apr 12 · 7:30 PM</dd><dt><span class="ico"></span>Guests</dt><dd>Party of 2</dd><dt><span class="ico"></span>Reference</dt><dd>4F9Q2K</dd></dl>
+<div class="foot"><button class="soft">Call</button><button class="primary">Directions</button></div></div>
+<div class="row"><span class="chip">Badge</span><div class="seg"><span class="on">Toma A</span><span>Toma B</span><span>Toma C</span></div><div class="sw"></div></div>
+<input placeholder="Input outline · 36px · radio 10px"><p><small>Tarjeta 384px máx · radio 16 · padding 16 · filas 14/20 · icono 16 · botones 36px radio 10</small></p></section>
+<section class="panel dark"><h1>Oscuro</h1><p class="sub">Superficie #212121 · tarjeta elevada #303030 · texto #ffffff</p>
+<div class="card"><div class="head"><div><div class="eyebrow">Reservation</div><div class="title">La Luna Bistro</div></div><span class="badge">Confirmed</span></div>
+<dl><dt><span class="ico"></span>Date</dt><dd>Apr 12 · 7:30 PM</dd><dt><span class="ico"></span>Guests</dt><dd>Party of 2</dd><dt><span class="ico"></span>Reference</dt><dd>4F9Q2K</dd></dl>
+<div class="foot"><button class="soft">Call</button><button class="primary">Directions</button></div></div>
+<div class="row"><span class="chip">Badge</span><div class="seg"><span class="on">Toma A</span><span>Toma B</span><span>Toma C</span></div><div class="sw"></div></div>
+<input placeholder="Input outline · 36px · radio 10px"><p><small>Primario sólido oscuro #f3f3f3 · switch checked #0285ff · anillo de foco #0285ff</small></p></section>
+</div></body></html>

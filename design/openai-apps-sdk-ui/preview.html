@@ -1,0 +1,162 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenAI Apps SDK UI — preview de componentes, composiciones y diagramas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:ui-sans-serif,-apple-system,system-ui,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;background:#e8e8e8}
+.wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:20px;padding:20px;max-width:1500px;margin:auto}
+.panel{border-radius:20px;padding:20px}.light{background:#fff;color:#0d0d0d;color-scheme:light}.dark{background:#212121;color:#fff;color-scheme:dark}
+h1{font-size:24px;line-height:28px;font-weight:600;margin:0 0 4px}h2{font-size:16px;line-height:24px;font-weight:600;margin:24px 0 8px;border-top:1px solid rgba(128,128,128,.25);padding-top:16px}
+.sub{font-size:14px;line-height:20px;opacity:.62;margin:0 0 8px}.lbl{font-size:12px;opacity:.55;margin:10px 0 4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.card{max-width:384px;border-radius:16px;padding:16px;margin:8px 0}
+.light .card{background:#fff;border:1px solid rgba(13,13,13,.10);box-shadow:0 10px 15px -3px rgba(0,0,0,.10),0 4px 6px -4px rgba(0,0,0,.10)}
+.dark .card{background:#303030;border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 15px -3px rgba(0,0,0,.20),0 4px 6px -4px rgba(0,0,0,.20)}
+.eyebrow{font-size:14px;opacity:.62}.title{font-size:24px;line-height:28px;font-weight:600;margin:4px 0 0}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.badge{font-size:12px;font-weight:600;border-radius:4px;padding:2px 6px;background:rgba(128,128,128,.14)}
+.b-success{background:rgba(4,184,76,.15);color:#00692a}.dark .b-success{color:#8cdfad}
+.b-danger{background:rgba(250,66,62,.14);color:#ba2623}.dark .b-danger{color:#ffb3b0}
+.b-warning{background:rgba(255,195,0,.22);color:#7a5c00}.dark .b-warning{color:#ffd94d}
+.b-info{background:rgba(2,133,255,.14);color:#0169cc}.dark .b-info{color:#7db9ff}
+.b-discovery{background:rgba(146,79,247,.15);color:#6d28c9}.dark .b-discovery{color:#c9a6ff}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;font-size:14px;line-height:20px;margin:16px 0 0}
+dt{font-weight:500;opacity:.62}dd{margin:0;text-align:right}
+.foot{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;padding-top:16px}
+.light .foot{border-top:1px solid rgba(13,13,13,.05)}.dark .foot{border-top:1px solid rgba(255,255,255,.06)}
+button{border:none;border-radius:10px;font:500 14px ui-sans-serif,system-ui;cursor:pointer;padding:0 14px;height:36px}
+.btn-solid{background:#181818;color:#fff}.dark .btn-solid{background:#f3f3f3;color:#0d0d0d}
+.btn-soft{background:rgba(128,128,128,.14);color:inherit}
+.btn-outline{background:transparent;color:inherit;border:1px solid rgba(128,128,128,.4)}
+.btn-ghost{background:transparent;color:inherit}
+.btn-danger{background:#e02e2a;color:#fff}.btn-success{background:#04b84c;color:#fff}
+button[disabled]{opacity:.45;cursor:default}
+.s3xs{height:22px;font-size:12px;border-radius:6px}.sxs{height:28px;font-size:12px}.smd{height:36px}.slg{height:40px;font-size:16px}.s3xl{height:48px;font-size:16px;border-radius:12px}
+input,select,textarea{border-radius:10px;padding:0 12px;font-size:14px;font-family:inherit;background:transparent;color:inherit;border:1px solid rgba(128,128,128,.4);height:36px}
+textarea{height:auto;padding:8px 12px;width:100%} .invalid{border-color:#e02e2a!important}
+.seg{display:flex;gap:2px;padding:2px;border-radius:10px;background:rgba(128,128,128,.16)}
+.seg span{padding:5px 12px;font-size:14px;font-weight:600;border-radius:8px}
+.light .seg .on{background:#fff;box-shadow:0 1px 4px -1px rgba(0,0,0,.2)}.dark .seg .on{background:#303030}
+.sw{width:32px;height:19px;border-radius:9999px;background:rgba(128,128,128,.35);position:relative;flex:none}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.sw.on{background:#181818}.dark .sw.on{background:#0285ff}.sw.on:after{left:auto;right:3px}
+.cb{width:16px;height:16px;border-radius:4px;border:1.5px solid rgba(128,128,128,.6);display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:#fff;flex:none}
+.cb.on{background:#181818;border-color:#181818}.dark .cb.on{background:#0285ff;border-color:#0285ff}
+.radio{width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(128,128,128,.6);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.radio.on:after{content:"";width:8px;height:8px;border-radius:50%;background:#181818}.dark .radio.on:after{background:#0285ff}
+.avatar{width:28px;height:28px;border-radius:50%;background:rgba(2,133,255,.25);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600}
+.alert{border-radius:12px;padding:12px 16px;font-size:14px;line-height:20px;margin:6px 0}
+.a-info{background:rgba(2,133,255,.12)}.a-danger{background:rgba(250,66,62,.12)}.a-success{background:rgba(4,184,76,.12)}.a-warning{background:rgba(255,195,0,.16)}
+.menu{border-radius:12px;padding:6px;max-width:240px;box-shadow:0 8px 16px -4px rgba(0,0,0,.18)}
+.light .menu{background:#fff;border:1px solid rgba(13,13,13,.10)}.dark .menu{background:#303030;border:1px solid rgba(255,255,255,.12)}
+.menu div{padding:6px 8px;font-size:14px;line-height:20px;border-radius:8px}.menu .sel{background:rgba(128,128,128,.14)}
+code,.code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:13px}
+.codeblock{border-radius:12px;padding:12px 16px;background:rgba(128,128,128,.10);overflow:auto}
+.tag{display:inline-flex;gap:4px;align-items:center;font-size:13px;padding:3px 8px;border-radius:9999px;background:rgba(128,128,128,.14)}
+.slider{flex:1;accent-color:#181818}.dark .slider{accent-color:#0285ff}
+.shimmer{background:linear-gradient(90deg,currentColor 25%,rgba(128,128,128,.4) 50%,currentColor 75%);-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 1.6s infinite;background-size:200% 100%}
+@keyframes sh{to{background-position:-200% 0}}
+.dots span{display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.4;margin-right:3px;animation:pu 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}@keyframes pu{50%{opacity:1}}
+.spin{width:20px;height:20px;border-radius:50%;border:2.5px solid rgba(128,128,128,.3);border-top-color:currentColor;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.carousel{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px}.carousel .card{min-width:200px;margin:0}
+.chatmsg{max-width:85%;padding:10px 14px;border-radius:16px;font-size:14px;line-height:20px;margin:6px 0}
+.chat-user{margin-left:auto;background:rgba(128,128,128,.12);border-radius:16px 16px 4px 16px}
+.composer{display:flex;gap:8px;align-items:center;border:1px solid rgba(128,128,128,.35);border-radius:24px;padding:8px 8px 8px 16px;margin-top:10px}
+.composer input{flex:1;border:none;height:28px;padding:0}.composer button{border-radius:9999px;width:32px;height:32px;padding:0}
+.node{border:1px solid rgba(128,128,128,.4);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:500;text-align:center;background:rgba(128,128,128,.06)}
+.node small{display:block;font-weight:400;opacity:.62;font-size:12px}
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.arrow{opacity:.55}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin-top:8px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+small{font-size:12px;opacity:.62}.link{color:#0169cc;text-decoration:none;font-weight:500}.dark .link{color:#7db9ff}
+.imgph{height:90px;border-radius:12px;background:linear-gradient(135deg,rgba(2,133,255,.35),rgba(146,79,247,.35));display:flex;align-items:center;justify-content:center;font-size:12px}
+.empty{text-align:center;padding:24px 16px;opacity:.75;font-size:14px}
+.cal{display:grid;grid-template-columns:repeat(7,32px);gap:2px;font-size:13px;text-align:center}
+.cal span{padding:6px 0;border-radius:8px}.cal .sel{background:#181818;color:#fff}.dark .cal .sel{background:#0285ff}.cal .range{background:rgba(2,133,255,.18)}
+</style></head><body><div class="wrap" id="wrap"></div>
+<script>
+const SERIES=['#0285ff','#04b84c','#fb6a22','#924ff7','#ff66ad','#ffc300','#fa423e'];
+function chartSVG(){
+ const pts=[[0,70],[1,52],[2,60],[3,34],[4,42],[5,22]],pts2=[[0,80],[1,74],[2,66],[3,62],[4,50],[5,44]];
+ const X=i=>36+i*52,Y=v=>110-v;
+ const line=p=>p.map((q,i)=>(i?'L':'M')+X(q[0])+' '+Y(q[1])).join(' ');
+ let g='';[0,25,50,75,100].forEach(v=>{g+=`<line x1="36" x2="316" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity="${v?0.08:0.25}"/><text x="30" y="${Y(v)+4}" font-size="10" text-anchor="end" fill="currentColor" opacity="0.55">${v}</text>`});
+ const bars=[42,68,55,84].map((v,i)=>`<rect x="${52+i*64}" y="${150-v*0.7}" width="28" height="${v*0.7}" rx="4" fill="${SERIES[i]}"/>`).join('');
+ return `<svg viewBox="0 0 330 170" width="100%" role="img" aria-label="Gráfico de líneas y barras de ejemplo">${g}
+ <path d="${line(pts)}" fill="none" stroke="${SERIES[0]}" stroke-width="2" stroke-linecap="round"/>
+ <path d="${line(pts2)}" fill="none" stroke="${SERIES[1]}" stroke-width="2" stroke-linecap="round"/>
+ ${pts.map(q=>`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="3.5" fill="${SERIES[0]}"/>`).join('')}
+ ${bars}<text x="36" y="166" font-size="10" fill="currentColor" opacity="0.55">Ene</text><text x="292" y="166" font-size="10" fill="currentColor" opacity="0.55">Jun</text></svg>
+ <div class="legend"><span><i style="background:${SERIES[0]}"></i>Serie A</span><span><i style="background:${SERIES[1]}"></i>Serie B</span><span><i style="background:${SERIES[2]}"></i>Barras</span></div>`;
+}
+function panel(cls,name){
+ return `<section class="panel ${cls}"><h1>${name}</h1><p class="sub">29 componentes del paquete + composiciones (Card, Carousel, Chat, diagrama/chart) · tokens @openai/apps-sdk-ui v0.2.2 MIT</p>
+
+ <h2>Button / ButtonLink / CopyButton</h2><div class="lbl">variantes solid·soft·outline·ghost × colores semánticos</div>
+ <div class="row"><button class="btn-solid">Solid</button><button class="btn-soft">Soft</button><button class="btn-outline">Outline</button><button class="btn-ghost">Ghost</button><button class="btn-danger">Danger</button><button class="btn-success">Success</button><button class="btn-solid" disabled>Disabled</button></div>
+ <div class="lbl">tamaños 3xs 22 · xs 28 · md 36 · lg 40 · 3xl 48 (escala completa 22–48)</div>
+ <div class="row"><button class="btn-solid s3xs">3xs</button><button class="btn-solid sxs">xs</button><button class="btn-solid smd">md</button><button class="btn-solid slg">lg</button><button class="btn-solid s3xl">3xl</button><a class="link" href="#">TextLink</a><button class="btn-soft">⧉ CopyButton</button></div>
+
+ <h2>Badge · Avatar · TagInput</h2>
+ <div class="row"><span class="badge">Secondary</span><span class="badge b-success">Success</span><span class="badge b-danger">Danger</span><span class="badge b-warning">Warning</span><span class="badge b-info">Info</span><span class="badge b-discovery">Discovery</span></div>
+ <div class="row"><span class="avatar">VS</span><span class="avatar">MA</span><span class="avatar">+3</span><small>Avatar 28px circular · AvatarGroup solape −8px</small></div>
+ <div class="row"><span class="tag">merengue ×</span><span class="tag">bossa ×</span><input placeholder="TagInput" style="width:130px"></div>
+
+ <h2>Alert · EmptyMessage · Indicator · ShimmerText</h2>
+ <div class="alert a-info"><strong>Info.</strong> Acciones al final o debajo (actionsPlacement).</div>
+ <div class="alert a-danger"><strong>Danger.</strong> Variantes soft/outline.</div>
+ <div class="alert a-success"><strong>Success.</strong></div><div class="alert a-warning"><strong>Warning.</strong></div>
+ <div class="empty">EmptyMessage<br><small>Sin resultados todavía</small></div>
+ <div class="row"><span class="dots"><span></span><span></span><span></span></span><div class="spin"></div><small>LoadingDots · CircularProgress/LoadingIndicator</small></div>
+ <div class="row"><span class="shimmer" style="font-weight:600">ShimmerText · pensando…</span></div>
+
+ <h2>Input · Textarea · Select · SelectControl</h2>
+ <div class="row"><input placeholder="Input outline 36px" style="flex:1"><input class="invalid" placeholder="Inválido" style="width:120px"></div>
+ <textarea rows="2" placeholder="Textarea"></textarea>
+ <div class="row"><select><option>Select</option><option>Merengue</option><option>Bossa</option></select><button class="btn-outline">SelectControl ▾</button></div>
+
+ <h2>Checkbox · RadioGroup · Switch · Slider · SegmentedControl</h2>
+ <div class="row"><span class="cb on">✓</span> Checkbox <span class="cb"></span> Sin marcar</div>
+ <div class="row"><span class="radio on"></span> Radio A <span class="radio"></span> Radio B</div>
+ <div class="row"><div class="sw on"></div> Switch on <div class="sw"></div> off <small>pista 32×19 · pulgar 13</small></div>
+ <div class="row"><small>Slider</small><input class="slider" type="range" value="65"></div>
+ <div class="row"><div class="seg"><span class="on">Toma A</span><span>Toma B</span><span>Toma C</span></div></div>
+
+ <h2>Menu · Popover · Tooltip</h2>
+ <div class="menu"><div class="sel">✓ Opción elegida</div><div>Otra opción</div><div style="opacity:.5">Deshabilitada</div></div>
+ <p class="sub">Popover: panel flotante radio 12 · Tooltip/CopyTooltip: etiqueta al pasar, gutter sm/md/lg.</p>
+
+ <h2>DatePicker · DateRangePicker</h2>
+ <div class="cal">${['L','M','X','J','V','S','D'].map(d=>`<span><small>${d}</small></span>`).join('')}${Array.from({length:14},(_,i)=>`<span class="${i===9?'sel':(i>9&&i<13?'range':'')}">${i+1}</span>`).join('')}</div>
+
+ <h2>CodeBlock · Markdown · Image</h2>
+ <div class="codeblock"><code>d1 $ s "bd*4, ~ cp ~ cp"<br>&nbsp;&nbsp;# gain 0.9</code></div>
+ <p style="font-size:14px;line-height:20px"><strong>Markdown</strong> con <em>énfasis</em>, <code>código</code> y listas; KaTeX incluido en la fuente.</p>
+ <div class="imgph">Image · aspect ratio + cover</div>
+
+ <h2>Icon · Transition · AppsSDKUIProvider</h2>
+ <p class="sub">Icon: 755 SVG 1em currentColor — ver preview-iconos.html. Transition/Animate/AnimateLayout: montar/desmontar y animar ancho/alto (150ms, curvas enter/exit/move). AppsSDKUIProvider: contexto (router/link), sin aspecto propio.</p>
+
+ <h2>Composición: Card (no existe en el paquete)</h2>
+ <div class="card"><div class="head"><div><div class="eyebrow">Reservation</div><div class="title">La Luna Bistro</div></div><span class="badge b-success">Confirmed</span></div>
+ <dl><dt>Date</dt><dd>Apr 12 · 7:30 PM</dd><dt>Guests</dt><dd>Party of 2</dd><dt>Reference</dt><dd>4F9Q2K</dd></dl>
+ <div class="foot"><button class="btn-soft">Call</button><button class="btn-solid">Directions</button></div></div>
+ <p class="sub">Receta oficial: máx 384px · radio 16 · padding 16 · filas 14/20 con icono 16 · máx 2 acciones.</p>
+
+ <h2>Composición: Carousel (guidelines, sin componente)</h2>
+ <div class="carousel">${['Toma A','Toma B','Toma C'].map((t,i)=>`<div class="card"><div class="imgph" style="height:64px"></div><div style="font-weight:600;margin-top:8px">${t}</div><small>Metadatos, máx 2–3 líneas</small><div style="margin-top:8px"><button class="btn-solid" style="width:100%">Play</button></div></div>`).join('')}</div>
+ <p class="sub">3–8 tarjetas · imagen siempre · un CTA por tarjeta.</p>
+
+ <h2>Composición: Chat (tokens de chat, sin componente)</h2>
+ <div class="chatmsg chat-user">Maestro, dame opciones para el estribillo</div>
+ <div class="chatmsg">Tres tomas en la tarjeta de arriba. ¿Cuál te quedas?</div>
+ <div class="composer"><input placeholder="Composer · radio 24px"><button class="btn-solid">↑</button></div>
+ <p class="sub">Ancho máx 800px · gutter 20 · hilo 16 · mensaje usuario alfa 5/8%.</p>
+
+ <h2>Composición: diagrama / chart (sin componente en el paquete)</h2>
+ <div class="card" style="max-width:384px"><div class="eyebrow">Diagrama de flujo</div>
+ <div class="flow" style="margin-top:10px"><div class="node">Audio<small>mp3/wav</small></div><span class="arrow">→</span><div class="node">Separar<small>Demucs</small></div><span class="arrow">→</span><div class="node">Transcribir<small>MuScriptor</small></div><span class="arrow">→</span><div class="node">Escuchar<small>comparar</small></div></div></div>
+ <div class="card" style="max-width:384px"><div class="eyebrow">Chart · series con acentos 400</div>${chartSVG()}</div>
+ <p class="sub">Nodos radio 12 · borde alfa · etiqueta 14/500 + detalle 12 · series azul/verde/naranja/púrpura/rosa/amarillo/rojo 400 · rejilla alfa 8% · ejes 10px secundario.</p>
+ </section>`;
+}
+document.getElementById('wrap').innerHTML=panel('light','Claro')+panel('dark','Oscuro');
+</script></body></html>
